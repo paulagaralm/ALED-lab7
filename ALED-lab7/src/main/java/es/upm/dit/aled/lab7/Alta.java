@@ -49,7 +49,6 @@ public class Alta extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		//TODO
 		//recuperar los datos que me envían
 		String nombre = request.getParameter("nombre");
 		String apellidos = request.getParameter("apellidos");
@@ -67,11 +66,11 @@ public class Alta extends HttpServlet {
 		//comprobar si el paciente está guardado en repo
 		PacienteRepository pr = (PacienteRepository) getServletContext().getAttribute("repo");
 		if((pr.getPacientes().size() != 0) && (pr.findByDni(dni) != null)) { //si está, preparar la respuesta de error
-			pagina = pagina.replace("<h2></h2>", "<h2>El paciente ya estaba en la lista</h2>");
+			pagina = pagina.replace("<h2></h2>", "<h2>El paciente ya estaba registrado</h2>");
 		}
 		else { //si no está, guardarlo y preparar la respuesta
 			pr.addPaciente(paciente);
-			pagina = pagina.replace("<h2></h2>", "<h2>El paciente se ha añadido correctamente</h2>");
+			pagina = pagina.replace("<h2></h2>", "<h2>El paciente ha sido dado de alta</h2>");
 		}
 		
 		//terminar la respuesta y enviarla
